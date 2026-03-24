@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Creative Platform | Deveron Devs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                primary: '#6366F1', 
+                accent: '#A855F7',  
+                highlight: '#22D3EE', 
+                navy: '#0B0F1A',     
+                charcoal: '#151b2b', 
+              },
+              fontFamily: { sans: ['Manrope', 'sans-serif'] },
+              borderRadius: { 'custom': '12px' }
+            }
+          }
+        }
+    </script>
+    <style>
+        body { font-family: 'Manrope', sans-serif; background-color: #0B0F1A; cursor: none; }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        #custom-cursor {
+            position: fixed; top: 0; left: 0; width: 20px; height: 20px;
+            background: #6366F1; border-radius: 50%; pointer-events: none;
+            z-index: 9999; mix-blend-mode: screen;
+            transition: transform 0.1s ease-out, width 0.3s, height 0.3s;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+        }
+
+        .cursor-active {
+            width: 60px !important; height: 60px !important;
+            background-color: rgba(34, 211, 238, 0.2) !important;
+            border: 2px solid #22D3EE;
+        }
+
+        .mouse-spotlight {
+            position: fixed; inset: 0; pointer-events: none; z-index: 1;
+            background: radial-gradient(600px circle at var(--x) var(--y), rgba(99, 102, 241, 0.15), transparent 80%);
+        }
+
+        @keyframes orbit-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+        }
+        .orb-glow { animation: orbit-pulse 4s infinite ease-in-out; }
+
+        @keyframes float-slow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .floating-ring {
+            animation: float-slow 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-100 overflow-x-hidden">
+
+<div class="mouse-spotlight" id="spotlight"></div>
+<canvas id="canvas-web" class="fixed inset-0 z-0 opacity-60 pointer-events-none"></canvas>
+<div id="custom-cursor"></div>
+
+<header class="sticky top-0 z-50 bg-navy/80 backdrop-blur-xl border-b border-white/5">
+    <nav class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+        <div class="flex items-center gap-3 group">
+            <div class="w-10 h-10 bg-primary rounded-custom flex items-center justify-center text-white font-bold">D</div>
+            <span class="text-2xl font-black text-white">DEVERON</span>
+        </div>
+        <div class="hidden lg:flex items-center space-x-8 text-sm font-semibold">
+            <a href="html.html" class="text-slate-400 hover:text-white transition-colors">Home</a>
+            <a href="#questions" class="text-slate-400 hover:text-white transition-colors">Challenges</a>
+            <a href="#leaderboard" class="text-slate-400 hover:text-white transition-colors">Hall of Fame</a>
+            <button class="bg-primary px-6 py-2 rounded-custom hover:scale-105 transition-transform">Login / Sign Up</button>
+        </div>
+    </nav>
+</header>
+
+<main class="relative z-10">
+    <section class="min-h-screen flex flex-col lg:flex-row bg-transparent overflow-hidden">
+        
+        <div class="hidden lg:flex w-[60%] relative items-center justify-center overflow-hidden border-r border-white/5">
+            <div class="absolute z-10 text-center pointer-events-none">
+                <h3 class="text-white text-sm font-bold tracking-[0.5em] uppercase opacity-40 mb-2">Unlocking Potential</h3>
+                <div class="w-24 h-[1px] bg-gradient-to-r from-transparent via-primary to-transparent mx-auto"></div>
+            </div>
+            
+            <div id="neural-container" class="relative w-full h-full flex items-center justify-center">
+                 <div class="absolute w-80 h-80 bg-primary/10 rounded-full blur-[100px] orb-glow"></div>
+                 <div class="absolute w-60 h-60 border border-primary/20 rounded-full animate-[spin_20s_linear_infinite] floating-ring"></div>
+                 <div class="absolute w-96 h-96 border border-highlight/10 rounded-full animate-[spin_30s_linear_infinite_reverse] floating-ring"></div>
+            </div>
+        </div>
+
+        <div class="w-full lg:w-[40%] flex items-center justify-center p-8 lg:p-16 z-20 bg-navy/80 lg:bg-navy/40 backdrop-blur-md">
+            <div class="w-full max-w-md reveal active">
+                <div class="mb-10">
+                    <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center text-white text-xl font-black mb-4 shadow-lg shadow-primary/20">D</div>
+                    <h2 class="text-4xl font-black text-white tracking-tighter">Enter the Core.</h2>
+                    <p class="text-slate-500 mt-2 font-medium">Your background is a story. Your ideas are the future.</p>
+                </div>
+
+                <form class="space-y-5" onsubmit="event.preventDefault();">
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] ml-1">Identity (Email)</label>
+                        <input type="email" required class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white outline-none focus:border-primary transition-all mt-1" placeholder="explorer@deveron.dev">
+                    </div>
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-[0.2em] ml-1">Access Key (Password)</label>
+                        <input type="password" required class="w-full bg-white/5 border border-white/10 rounded-xl px-5 py-4 text-white outline-none focus:border-primary transition-all mt-1" placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="w-full py-4 bg-primary text-white font-black rounded-xl shadow-xl shadow-primary/20 mt-4 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                        Initialize Session
+                    </button>
+                </form>
+
+                <div class="mt-8 pt-8 border-t border-white/5 flex items-center justify-between text-xs font-bold">
+                    <a href="#" class="text-slate-500 hover:text-white">NEW ACCOUNT</a>
+                    <a href="#" class="text-primary hover:text-highlight tracking-widest uppercase">Forgot Key?</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+    const canvas = document.getElementById('canvas-web');
+    const ctx = canvas.getContext('2d');
+    const spotlight = document.getElementById('spotlight');
+    let particles = [];
+    let mouseX = 0, mouseY = 0;
+
+    // 1. BASE PARTICLE CLASS
+    class Particle {
+        constructor() {
+            this.init();
+        }
+        init() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 0.5;
+            this.speedX = Math.random() * 1 - 0.5;
+            this.speedY = Math.random() * 1 - 0.5;
+            this.color = 'rgba(99, 102, 241, 0.7)';
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+            if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+        }
+        draw() {
+            ctx.fillStyle = this.color;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    // 2. NEURAL PARTICLE (Inherits from Particle)
+    class NeuralParticle extends Particle {
+        constructor() {
+            super();
+            this.angle = Math.random() * Math.PI * 2;
+            this.radius = Math.random() * 180 + 50; 
+            this.velocity = Math.random() * 0.005 + 0.002;
+        }
+        update() {
+            this.angle += this.velocity;
+            
+            // On desktop, the left pane is 60%. Center is 30% of total width.
+            const isDesktop = window.innerWidth >= 1024;
+            const centerX = isDesktop ? canvas.width * 0.3 : canvas.width * 0.5;
+            const centerY = canvas.height / 2;
+            
+            const targetX = centerX + Math.cos(this.angle) * this.radius;
+            const targetY = centerY + Math.sin(this.angle) * this.radius;
+
+            this.x += (targetX - this.x) * 0.05;
+            this.y += (targetY - this.y) * 0.05;
+
+            let dx = mouseX - this.x;
+            let dy = mouseY - this.y;
+            let dist = Math.sqrt(dx*dx + dy*dy);
+            if(dist < 120) {
+                this.x -= dx/20;
+                this.y -= dy/20;
+            }
+        }
+    }
+
+    // 3. SINGLE INITIALIZATION FUNCTION
+    function initCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        particles = [];
+        // Populate with Neural Particles
+        for(let i=0; i<150; i++) {
+            particles.push(new NeuralParticle());
+        }
+    }
+
+    function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.update();
+            p.draw();
+        });
+        requestAnimationFrame(animate);
+    }
+
+    // Event Listeners
+    window.addEventListener('resize', initCanvas);
+    window.addEventListener('mousemove', e => {
+        mouseX = e.clientX; 
+        mouseY = e.clientY;
+        spotlight.style.setProperty('--x', e.clientX + 'px');
+        spotlight.style.setProperty('--y', e.clientY + 'px');
+    });
+
+    // Cursor Logic
+    const cursor = document.getElementById('custom-cursor');
+    let curX = 0, curY = 0;
+    function moveCursor() {
+        curX += (mouseX - curX) * 0.15;
+        curY += (mouseY - curY) * 0.15;
+        cursor.style.transform = `translate3d(${curX - 10}px, ${curY - 10}px, 0)`;
+        requestAnimationFrame(moveCursor);
+    }
+
+    document.querySelectorAll('button, a, input').forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('cursor-active'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-active'));
+    });
+
+    // Run
+    initCanvas();
+    animate();
+    moveCursor();
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); });
+    });
+    document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+</script>
+</body>
+</html>

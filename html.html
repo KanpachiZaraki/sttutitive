@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Creative Platform | Deveron Devs</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                primary: '#6366F1', 
+                accent: '#A855F7',  
+                highlight: '#22D3EE', 
+                navy: '#0B0F1A',     
+                charcoal: '#151b2b', 
+              },
+              fontFamily: { sans: ['Manrope', 'sans-serif'] },
+              borderRadius: { 'custom': '12px' }
+            }
+          }
+        }
+    </script>
+    <style>
+        body { font-family: 'Manrope', sans-serif; background-color: #0B0F1A; cursor: none; }
+        
+        /* Animations */
+        @keyframes pulse-glow {
+            0% { transform: scale(1); box-shadow: 0 0 20px rgba(99, 102, 241, 0.6); }
+            50% { transform: scale(1.1); box-shadow: 0 0 40px rgba(34, 211, 238, 0.8); }
+            100% { transform: scale(1); box-shadow: 0 0 20px rgba(99, 102, 241, 0.6); }
+        }
+
+        .success-orb {
+            width: 80px; height: 80px;
+            background: radial-gradient(circle, #22D3EE, #6366F1);
+            border-radius: 50%; margin: 0 auto;
+            animation: pulse-glow 1.5s infinite ease-in-out;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        #custom-cursor {
+            position: fixed; top: 0; left: 0; width: 20px; height: 20px;
+            background: #6366F1; border-radius: 50%; pointer-events: none;
+            z-index: 9999; mix-blend-mode: screen;
+            transition: transform 0.1s ease-out, width 0.3s, height 0.3s;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+        }
+
+        .cursor-active {
+            width: 60px !important; height: 60px !important;
+            background-color: rgba(34, 211, 238, 0.2) !important;
+            border: 2px solid #22D3EE;
+        }
+
+        .mouse-spotlight {
+            position: fixed; inset: 0; pointer-events: none; z-index: 1;
+            background: radial-gradient(600px circle at var(--x) var(--y), rgba(99, 102, 241, 0.15), transparent 80%);
+        }
+    </style>
+</head>
+<body class="text-slate-100 overflow-x-hidden">
+
+<div class="mouse-spotlight" id="spotlight"></div>
+<canvas id="canvas-web" class="fixed inset-0 -z-10 opacity-40 pointer-events-none"></canvas>
+
+<header class="sticky top-0 z-50 bg-navy/80 backdrop-blur-xl border-b border-white/5">
+    <nav class="max-w-7xl mx-auto px-6 h-20 flex justify-between items-center">
+        <div class="flex items-center gap-3 group">
+            <div class="w-10 h-10 bg-primary rounded-custom flex items-center justify-center text-white font-bold">D</div>
+            <span class="text-2xl font-black text-white">DEVERON</span>
+        </div>
+        <div class="hidden lg:flex items-center space-x-8 text-sm font-semibold">
+            <a href="#" class="text-slate-400 hover:text-white">Home</a>
+            <a href="#questions" class="text-slate-400 hover:text-white">Challenges</a>
+            <a href="#leaderboard" class="text-slate-400 hover:text-white">Hall of Fame</a>
+             <a href="#leaderboard" class="text-slate-400 hover:text-white">contact </a>
+     <a href="#leaderboard" class="text-slate-400 hover:text-white">Hall of Fame</a>
+      <a href="#leaderboard" class="text-slate-400 hover:text-white">Hall of Fame</a>
+            <button herf ="logi.html" class="bg-primary px-6 py-2 rounded-custom">login or sign up</button>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section class="relative pt-32 pb-20 px-6 text-center">
+        <span class="px-4 py-2 rounded-full bg-highlight/10 border border-highlight/20 text-highlight text-xs font-bold uppercase mb-6 inline-block">Where Ideas Define Success</span>
+        <h1 class="text-6xl md:text-8xl font-black mb-8">Potential Over <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-highlight">Background.</span></h1>
+        <p class="max-w-2xl mx-auto text-slate-400 text-lg mb-12">Judge ideas by their depth, not the degree. Unlock hidden potential through real-world creative challenges.</p>
+        <div class="flex justify-center gap-4">
+            <a href="#questions" class="px-8 py-4 bg-primary rounded-custom font-bold">Start Journey</a>
+            <a href="#about" class="px-8 py-4 border border-slate-700 rounded-custom font-bold">Our Motive</a>
+        </div>
+    </section>
+
+    <section id="our-goal" class="py-32 relative reveal overflow-hidden">
+    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-primary/5 blur-[120px] rounded-full -z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="text-center mb-20">
+            <h2 class="text-5xl md:text-7xl font-black text-white mb-6">The <span class="text-transparent bg-clip-text bg-gradient-to-r from-highlight to-accent">Deveron Mission</span></h2>
+            <p class="text-slate-400 text-xl max-w-3xl mx-auto">We aren't just a platform; we are an incubator for the 5% who choose to lead. Our system is designed to turn raw curiosity into professional mastery.</p>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="glass-card p-10 rounded-[2.5rem] border-t-4 border-t-primary hover:-translate-y-4 transition-all duration-500">
+                <div class="w-14 h-14 bg-primary/20 text-primary rounded-full flex items-center justify-center text-2xl font-bold mb-6">01</div>
+                <h3 class="text-2xl font-bold text-white mb-4">Surpass the 95%</h3>
+                <p class="text-slate-400 leading-relaxed">Most people use AI to replace their thinking. We teach you to use it as an <span class="text-white font-semibold">Exoskeleton</span>—combining human intuition with machine speed to solve problems 95% of people can't touch.</p>
+            </div>
+
+            <div class="glass-card p-10 rounded-[2.5rem] border-t-4 border-t-highlight hover:-translate-y-4 transition-all duration-500">
+                <div class="w-14 h-14 bg-highlight/20 text-highlight rounded-full flex items-center justify-center text-2xl font-bold mb-6">02</div>
+                <h3 class="text-2xl font-bold text-white mb-4">Live Comparisons</h3>
+                <p class="text-slate-400 leading-relaxed">Stop learning in a vacuum. Compare your logic against <span class="text-white font-semibold">Real-World Case Studies</span>. See how top-tier professionals solve the same problems and bridge the gap instantly.</p>
+            </div>
+
+            <div class="glass-card p-10 rounded-[2.5rem] border-t-4 border-t-accent hover:-translate-y-4 transition-all duration-500">
+                <div class="w-14 h-14 bg-accent/20 text-accent rounded-full flex items-center justify-center text-2xl font-bold mb-6">03</div>
+                <h3 class="text-2xl font-bold text-white mb-4">Earn from Insight</h3>
+                <p class="text-slate-400 leading-relaxed">Resources shouldn't limit reach. We provide a pathway for students to <span class="text-white font-semibold">monetize their problem-solving skills</span>, turning high Originality Scores into real-world rewards and opportunities.</p>
+            </div>
+        </div>
+
+        <div class="mt-20 bg-gradient-to-r from-navy to-charcoal border border-white/10 p-12 rounded-[3rem] flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="max-w-xl">
+                <h4 class="text-3xl font-bold text-white mb-2">Ready to unleash your potential?</h4>
+                <p class="text-slate-500">The world rewards the unique. Your first challenge is waiting.</p>
+            </div>
+            <button onclick="location.hash='questions'" class="px-10 py-5 bg-white text-navy font-black rounded-2xl hover:bg-highlight hover:scale-110 transition-all shadow-2xl shadow-highlight/20">
+                Unleash Creativity
+            </button>
+        </div>
+    </div>
+</section>
+
+
+<section id="rewards" class="py-32 bg-navy relative reveal">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="mb-24 text-center">
+            <h2 class="text-4xl md:text-6xl font-black text-white mb-6">Your Insight, <span class="text-primary">Your Currency.</span></h2>
+            <p class="text-slate-400 text-lg max-w-2xl mx-auto mb-16">Points aren't just numbers here. They are the key to unlocking the resources you need to scale your future.</p>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="glass-card p-8 rounded-3xl border border-white/5 hover:border-primary/50 transition-all group text-center">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">🎓</div>
+                    <h4 class="text-xl font-bold text-white mb-2">Premium Courses</h4>
+                    <p class="text-sm text-slate-500">Exchange points for industry-certified nanodegrees in tech, law, or design.</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl border border-white/5 hover:border-highlight/50 transition-all group text-center">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">💻</div>
+                    <h4 class="text-xl font-bold text-white mb-2">Tech Stipends</h4>
+                    <p class="text-sm text-slate-500">High scorers can unlock grants for hardware, cloud credits, or internet access.</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl border border-white/5 hover:border-accent/50 transition-all group text-center">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">🤝</div>
+                    <h4 class="text-xl font-bold text-white mb-2">Mentorship</h4>
+                    <p class="text-sm text-slate-500">1-on-1 sessions with experts from the 5% to guide your career path.</p>
+                </div>
+                <div class="glass-card p-8 rounded-3xl border border-white/5 hover:border-green-400/50 transition-all group text-center">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform">💰</div>
+                    <h4 class="text-xl font-bold text-white mb-2">Cash Grants</h4>
+                    <p class="text-sm text-slate-500">Direct financial rewards for top-tier original solutions to real-world problems.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-card p-12 rounded-[3rem] border border-white/10 bg-gradient-to-br from-white/5 to-transparent">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <div class="lg:w-1/3">
+                    <h3 class="text-3xl font-black text-white mb-4">Subject Universe</h3>
+                    <p class="text-slate-400">We cover diverse fields to ensure every type of creative mind has a stage. No matter your interest, your logic has value.</p>
+                </div>
+                <div class="lg:w-2/3 grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <span class="px-6 py-3 bg-navy/50 border border-white/5 rounded-full text-slate-300 text-center text-sm font-bold">Quantum Science</span>
+                    <span class="px-6 py-3 bg-navy/50 border border-white/5 rounded-full text-slate-300 text-center text-sm font-bold">Cyber Law</span>
+                    <span class="px-6 py-3 bg-navy/50 border border-white/5 rounded-full text-slate-300 text-center text-sm font-bold">AI Architecture</span>
+                    <span class="px-6 py-3 bg-navy/50 border border-white/5 rounded-full text-slate-300 text-center text-sm font-bold">Neuro-Psychology</span>
+                    <span class="px-6 py-3 bg-navy/50 border border-white/5 rounded-full text-slate-300 text-center text-sm font-bold">Eco-Engineering</span>
+                    <span class="px-6 py-3 bg-navy/50 border border-white/5 rounded-full text-slate-300 text-center text-sm font-bold">Digital Ethics</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+
+<footer class="bg-navy border-t border-white/5 pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-6">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+            <div class="col-span-1 md:col-span-2">
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-primary rounded-custom flex items-center justify-center text-white font-bold">D</div>
+                    <span class="text-2xl font-black text-white">DEVERON</span>
+                </div>
+                <p class="text-slate-500 text-lg max-w-sm leading-relaxed mb-6">
+                    Empowering the underprivileged and the over-ambitious to solve the world's hardest problems through human-AI synergy.
+                </p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-primary transition-colors text-white">𝕏</a>
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-primary transition-colors text-white">in</a>
+                    <a href="#" class="w-10 h-10 bg-white/5 rounded-full flex items-center justify-center hover:bg-primary transition-colors text-white">gh</a>
+                </div>
+            </div>
+
+            <div>
+                <h5 class="text-white font-bold mb-6">Platform</h5>
+                <ul class="space-y-4 text-slate-500 text-sm">
+                    <li><a href="#questions" class="hover:text-primary transition-colors">Current Challenges</a></li>
+                    <li><a href="#leaderboard" class="hover:text-primary transition-colors">Leaderboard</a></li>
+                    <li><a href="#rewards" class="hover:text-primary transition-colors">Redemption Store</a></li>
+                    <li><a href="#our-goal" class="hover:text-primary transition-colors">Our Mission</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h5 class="text-white font-bold mb-6">Connect</h5>
+                <ul class="space-y-4 text-slate-500 text-sm">
+                    <li><a href="#" class="hover:text-primary transition-colors">Contact Devs</a></li>
+                    <li><a href="#" class="hover:text-primary transition-colors">Report Issues</a></li>
+                    <li><a href="#" class="hover:text-primary transition-colors">Privacy Policy</a></li>
+                    <li><a href="#" class="hover:text-primary transition-colors">Join as Mentor</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p class="text-slate-600 text-xs italic">Designed for those who believe that ideas outvalue background.</p>
+            <p class="text-slate-600 text-xs">© 2026 Deveron Devs. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+    
+      
+
+    
+</main>
+
+<script>
+    const canvas = document.getElementById('canvas-web');
+    const ctx = canvas.getContext('2d');
+    const spotlight = document.getElementById('spotlight');
+    let particles = [];
+    let mouseX = 0, mouseY = 0;
+
+    // Challenges DB
+   
+
+    // Particles
+    class Particle {
+        constructor() {
+            this.init();
+        }
+        init() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2;
+            this.speedX = Math.random() * 1 - 0.5;
+            this.speedY = Math.random() * 1 - 0.5;
+            this.color = 'rgba(99, 102, 241, 0.5)';
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.x > canvas.width || this.x < 0) this.speedX *= -1;
+            if (this.y > canvas.height || this.y < 0) this.speedY *= -1;
+        }
+        draw() {
+            ctx.fillStyle = this.color;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    function initCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        particles = [];
+        for(let i=0; i<80; i++) particles.push(new Particle());
+    }
+
+    function animate() {
+        ctx.clearRect(0,0,canvas.width, canvas.height);
+        particles.forEach(p => { p.update(); p.draw(); });
+        requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', initCanvas);
+    initCanvas();
+    animate();
+
+    // Mouse Tracking
+    window.addEventListener('mousemove', e => {
+        mouseX = e.clientX; mouseY = e.clientY;
+        spotlight.style.setProperty('--x', e.clientX + 'px');
+        spotlight.style.setProperty('--y', e.clientY + 'px');
+    });
+
+    // Cursor Logic
+    const cursor = document.createElement('div');
+    cursor.id = 'custom-cursor';
+    document.body.appendChild(cursor);
+    let curX = 0, curY = 0;
+
+    function moveCursor() {
+        curX += (mouseX - curX) * 0.15;
+        curY += (mouseY - curY) * 0.15;
+        cursor.style.transform = `translate3d(${curX - 10}px, ${curY - 10}px, 0)`;
+        requestAnimationFrame(moveCursor);
+    }
+    moveCursor();
+
+    document.querySelectorAll('button, a, .cursor-pointer, [onclick]').forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('cursor-active'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('cursor-active'));
+    });
+
+    // Challenge Logic
+    
+
+   
+        setTimeout(() => {
+            // Particle Explosion
+            particles = [];
+            for(let i=0; i<150; i++) {
+                const p = new Particle();
+                p.x = canvas.width/2; p.y = canvas.height/2;
+                p.speedX = (Math.random()-0.5)*15; p.speedY = (Math.random()-0.5)*15;
+                p.color = i % 2 === 0 ? '#22D3EE' : '#6366F1';
+                particles.push(p);
+            }
+
+            card.innerHTML = `
+                <div class="text-center py-10">
+                    <h2 class="text-4xl font-black mb-4">Potential Unlocked!</h2>
+                    <p class="text-highlight font-bold mb-8">Score: 94% Originality</p>
+                    <button onclick="location.reload()" class="px-8 py-3 bg-white text-navy font-bold rounded-xl">Next Challenge</button>
+                </div>`;
+        }, 2000);
+    
+
+    // Reveal on Scroll
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('active'); });
+    });
+    document.querySelectorAll('.reveal').forEach(r => observer.observe(r));
+
+
+
+    // 1. GLOBAL CLICK SHOCKWAVE
+window.addEventListener('mousedown', (e) => {
+    // Create a visual flash at the click point
+    const flash = document.createElement('div');
+    flash.className = 'click-flash';
+    flash.style.setProperty('--x', e.clientX + 'px');
+    flash.style.setProperty('--y', e.clientY + 'px');
+    document.body.appendChild(flash);
+    
+    // Trigger opacity
+    requestAnimationFrame(() => flash.style.opacity = '1');
+    setTimeout(() => {
+        flash.style.opacity = '0';
+        setTimeout(() => flash.remove(), 500);
+    }, 50);
+
+    // 2. PARTICLE INTERACTION (Shockwave)
+    // If you have the particles array from previous steps:
+    if (typeof particles !== 'undefined') {
+        particles.forEach(p => {
+            let dx = p.x - e.clientX;
+            let dy = p.y - e.clientY;
+            let distance = Math.sqrt(dx*dx + dy*dy);
+            if (distance < 300) {
+                let force = (300 - distance) / 20;
+                p.speedX += (dx / distance) * force;
+                p.speedY += (dy / distance) * force;
+            }
+        });
+    }
+});
+
+
+</script>
+</body>
+</html>
